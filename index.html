@@ -7,6 +7,25 @@
 <title>MyBank - ระบบออมเงิน</title>
 
 <style>
+/* ===== THEME COLORS ===== */
+:root {
+    --header-color: #15344B;
+    --primary-color: #0F766E;
+    --primary-hover: #115E59;
+    --secondary-color: #475569;
+    --secondary-hover: #334155;
+    --background-color: #EAF1F5;
+    --card-color: #FFFFFF;
+    --text-color: #1E293B;
+    --muted-color: #64748B;
+    --table-header: #E2F3F1;
+    --table-text: #115E59;
+    --border-color: #DCE5EB;
+    --error-bg: #FEE2E2;
+    --error-text: #B91C1C;
+    --success-color: #15803D;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -15,8 +34,8 @@ body {
     margin: 0;
     padding: 20px;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: var(--background-color);
+    color: var(--text-color);
 }
 
 .container {
@@ -24,29 +43,58 @@ body {
     margin: auto;
 }
 
+/* ===== HEADER ===== */
 header {
-    background: #2563eb;
-    color: white;
-    padding: 25px;
+    background: var(--header-color);
+    color: #FFFFFF;
+    padding: 20px 25px;
     border-radius: 14px;
     margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 104px;
+}
+
+.header-logo {
+    width: 64px;
+    height: 64px;
+    max-height: 64px;
+    object-fit: contain;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.header-text {
+    min-width: 0;
 }
 
 header h1 {
     margin: 0 0 8px;
+    color: #FFFFFF;
+    font-size: 28px;
 }
 
 header p {
     margin: 0;
+    color: #D6E8EF;
+    font-size: 15px;
 }
 
+/* ===== CARDS ===== */
 .card {
-    background: white;
+    background: var(--card-color);
     padding: 20px;
     border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 8px rgba(21, 52, 75, 0.08);
+    margin-bottom: 20px;
 }
 
+.card h2 {
+    color: var(--text-color);
+}
+
+/* ===== TOOLBAR ===== */
 .toolbar {
     display: flex;
     justify-content: space-between;
@@ -56,26 +104,37 @@ header p {
     margin-bottom: 15px;
 }
 
+/* ===== BUTTONS ===== */
 button {
-    background: #2563eb;
-    color: white;
+    background: var(--primary-color);
+    color: #FFFFFF;
     border: none;
     padding: 11px 18px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 15px;
+    transition: background 0.2s;
 }
 
 button:hover {
-    background: #1d4ed8;
+    background: var(--primary-hover);
 }
 
 button:disabled {
-    background: #94a3b8;
+    background: #94A3B8;
     cursor: not-allowed;
 }
 
-/* ฟอร์มฝากเงิน */
+/* ปุ่มรอง */
+.secondary-button {
+    background: var(--secondary-color);
+}
+
+.secondary-button:hover {
+    background: var(--secondary-hover);
+}
+
+/* ===== DEPOSIT FORM ===== */
 .deposit-card {
     margin-bottom: 20px;
 }
@@ -98,27 +157,29 @@ button:disabled {
 .form-group input {
     width: 100%;
     padding: 12px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     font-size: 16px;
-    background: white;
+    background: #FFFFFF;
+    color: var(--text-color);
 }
 
 .form-group select:focus,
 .form-group input:focus {
     outline: none;
-    border-color: #2563eb;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
 }
 
 .field-error {
-    color: #dc2626;
+    color: var(--error-text);
     font-size: 13px;
     margin-top: 5px;
     min-height: 16px;
 }
 
 .form-success {
-    color: #15803d;
+    color: var(--success-color);
     margin-top: 12px;
     font-size: 14px;
 }
@@ -128,7 +189,7 @@ button:disabled {
     margin-top: 5px;
 }
 
-/* ตาราง */
+/* ===== TABLE ===== */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -143,44 +204,62 @@ table {
 th, td {
     padding: 13px 8px;
     text-align: center;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border-color);
     overflow-wrap: anywhere;
     font-size: 14px;
 }
 
 th {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: var(--table-header);
+    color: var(--table-text);
 }
 
 tr:hover {
-    background: #f8fafc;
+    background: #F1F7F7;
 }
 
+/* ===== ERROR ===== */
 .error {
     display: none;
     margin-top: 15px;
     padding: 15px;
-    background: #fee2e2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
+    background: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid #FECACA;
     border-radius: 8px;
     overflow-wrap: anywhere;
 }
 
+/* ===== STATUS ===== */
 .status {
-    color: #64748b;
+    color: var(--muted-color);
     font-size: 14px;
     margin-top: 12px;
 }
 
+/* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
     body {
         padding: 10px;
     }
 
     header {
-        padding: 18px;
+        padding: 15px;
+        gap: 12px;
+        min-height: 90px;
+    }
+
+    .header-logo {
+        width: 56px;
+        height: 56px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header p {
+        font-size: 13px;
     }
 
     .card {
@@ -200,8 +279,17 @@ tr:hover {
 <div class="container">
 
     <header>
-        <h1>MyBank</h1>
-        <p>ระบบจัดการเงินออมสำหรับกลุ่มเพื่อน</p>
+        <img
+            src="IMG_1715.jpeg"
+            alt="MyBank Logo"
+            class="header-logo"
+            onerror="this.style.display='none'"
+        >
+
+        <div class="header-text">
+            <h1>MyBank</h1>
+            <p>ระบบจัดการเงินออมสำหรับกลุ่มเพื่อน</p>
+        </div>
     </header>
 
     <!-- ฟอร์มฝากเงินใหม่ -->
@@ -251,7 +339,8 @@ tr:hover {
 
         <div class="toolbar">
             <h2>รายการออมเงิน</h2>
-            <button onclick="loadData()">รีเฟรชข้อมูล</button>
+            <button class="secondary-button"
+                    onclick="loadData()">รีเฟรชข้อมูล</button>
         </div>
 
         <div class="table-wrapper">
