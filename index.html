@@ -156,6 +156,7 @@ tr:hover {
             <table>
                 <thead>
                     <tr>
+                        <th>ID</th>
                         <th>Username</th>
                         <th>SaveAmount</th>
                         <th>DepositData</th>
@@ -165,7 +166,7 @@ tr:hover {
 
                 <tbody id="bankData">
                     <tr>
-                        <td colspan="4">กำลังโหลดข้อมูล...</td>
+                        <td colspan="5">กำลังโหลดข้อมูล...</td>
                     </tr>
                 </tbody>
             </table>
@@ -199,14 +200,14 @@ async function loadData() {
     errorBox.style.display = "none";
 
     tableBody.innerHTML =
-    '<tr><td colspan="4">กำลังโหลดข้อมูล...</td></tr>';
+    '<tr><td colspan="5">กำลังโหลดข้อมูล...</td></tr>';
 
     status.textContent = "กำลังเชื่อมต่อฐานข้อมูล...";
 
     try {
 
         const response = await fetch(
-            `${SUPABASE_URL}/mybank?select=Username,SaveAmount,DepositData,Target`,
+            `${SUPABASE_URL}/mybank?select=id,Username,SaveAmount,DepositData,Target&order=id.asc`,
             {
                 method: "GET",
                 headers: {
@@ -229,7 +230,7 @@ async function loadData() {
 
         if (data.length === 0) {
             tableBody.innerHTML =
-            '<tr><td colspan="4">ยังไม่มีข้อมูล</td></tr>';
+            '<tr><td colspan="5">ยังไม่มีข้อมูล</td></tr>';
 
             status.textContent = "ไม่พบข้อมูลในตาราง";
             return;
@@ -240,6 +241,7 @@ async function loadData() {
             const row = document.createElement("tr");
 
             const values = [
+                item.id,
                 item.Username,
                 item.SaveAmount,
                 item.DepositData,
@@ -269,7 +271,7 @@ async function loadData() {
     } catch (error) {
 
         tableBody.innerHTML =
-        '<tr><td colspan="4">ไม่สามารถโหลดข้อมูลได้</td></tr>';
+        '<tr><td colspan="5">ไม่สามารถโหลดข้อมูลได้</td></tr>';
 
         errorBox.style.display = "block";
 
