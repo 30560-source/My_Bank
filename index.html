@@ -70,6 +70,65 @@ button:hover {
     background: #1d4ed8;
 }
 
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ฟอร์มฝากเงิน */
+.deposit-card {
+    margin-bottom: 20px;
+}
+
+.deposit-card h2 {
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.field-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+.form-success {
+    color: #15803d;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.deposit-button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* ตาราง */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -145,6 +204,49 @@ tr:hover {
         <p>ระบบจัดการเงินออมสำหรับกลุ่มเพื่อน</p>
     </header>
 
+    <!-- ฟอร์มฝากเงินใหม่ -->
+    <div class="card deposit-card">
+
+        <h2>ฝากเงินออม</h2>
+
+        <form id="depositForm" novalidate>
+
+            <div class="form-group">
+                <label for="username">เลือกสมาชิก (Username)</label>
+
+                <select id="username">
+                    <option value="">-- เลือกชื่อสมาชิก --</option>
+                </select>
+
+                <div id="usernameError" class="field-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="saveAmount">จำนวนเงินที่ต้องการฝาก (บาท)</label>
+
+                <input
+                    type="number"
+                    id="saveAmount"
+                    placeholder="กรอกจำนวนเงิน"
+                    min="0.01"
+                    step="0.01"
+                >
+
+                <div id="amountError" class="field-error"></div>
+            </div>
+
+            <button type="submit" id="depositButton"
+                    class="deposit-button">
+                บันทึกเงินออม
+            </button>
+
+            <div id="depositSuccess" class="form-success"></div>
+
+        </form>
+
+    </div>
+
+    <!-- ตารางแสดงข้อมูลเดิม -->
     <div class="card">
 
         <div class="toolbar">
@@ -179,6 +281,7 @@ tr:hover {
         </div>
 
     </div>
+
 </div>
 
 <script>
@@ -196,6 +299,7 @@ async function loadData() {
     const tableBody = document.getElementById("bankData");
     const errorBox = document.getElementById("errorBox");
     const status = document.getElementById("status");
+    const usernameSelect = document.getElementById("username");
 
     errorBox.style.display = "none";
 
@@ -227,6 +331,27 @@ async function loadData() {
         const data = await response.json();
 
         tableBody.innerHTML = "";
+
+        // อัปเดตรายชื่อในช่องเลือกสมาชิก
+        const oldSelection = usernameSelect.value;
+
+        usernameSelect.innerHTML =
+        '<option value="">-- เลือกชื่อสมาชิก --</option>';
+
+        data.forEach(item => {
+
+            const option = document.createElement("option");
+
+            option.value = item.id;
+            option.textContent = item.Username;
+
+            usernameSelect.appendChild(option);
+
+        });
+
+        if (data.some(item => String(item.id) === oldSelection)) {
+            usernameSelect.value = oldSelection;
+        }
 
         if (data.length === 0) {
             tableBody.innerHTML =
@@ -284,6 +409,133 @@ async function loadData() {
 
     }
 }
+
+
+// ระบบตรวจสอบและบันทึกเงิน
+document.getElementById("depositForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const usernameSelect = document.getElementById("username");
+    const amountInput = document.getElementById("saveAmount");
+
+    const usernameError = document.getElementById("usernameError");
+    const amountError = document.getElementById("amountError");
+    const successMessage = document.getElementById("depositSuccess");
+    const depositButton = document.getElementById("depositButton");
+
+    // ล้างข้อความเก่า
+    usernameError.textContent = "";
+    amountError.textContent = "";
+    successMessage.textContent = "";
+
+    const selectedId = usernameSelect.value;
+    const amount = Number(amountInput.value);
+
+    let valid = true;
+
+    // ตรวจสอบชื่อสมาชิก
+    if (selectedId === "") {
+        usernameError.textContent = "กรุณาเลือกชื่อสมาชิก";
+        valid = false;
+    }
+
+    // ตรวจสอบจำนวนเงิน
+    if (amountInput.value.trim() === "") {
+        amountError.textContent = "กรุณากรอกจำนวนเงิน";
+        valid = false;
+    } else if (!Number.isFinite(amount) || amount <= 0) {
+        amountError.textContent = "จำนวนเงินต้องมากกว่า 0";
+        valid = false;
+    }
+
+    if (!valid) {
+        return;
+    }
+
+    depositButton.disabled = true;
+    depositButton.textContent = "กำลังบันทึก...";
+
+    try {
+
+        // อ่านยอดเงินเดิมของสมาชิก
+        const getResponse = await fetch(
+            `${SUPABASE_URL}/mybank?select=SaveAmount&id=eq.${encodeURIComponent(selectedId)}`,
+            {
+                method: "GET",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if (!getResponse.ok) {
+            throw new Error(await getResponse.text());
+        }
+
+        const currentData = await getResponse.json();
+
+        if (currentData.length !== 1) {
+            throw new Error("ไม่พบข้อมูลสมาชิกที่เลือก");
+        }
+
+        const oldAmount = Number(currentData[0].SaveAmount);
+
+        if (!Number.isFinite(oldAmount)) {
+            throw new Error("ยอดเงินเดิมไม่ถูกต้อง");
+        }
+
+        // คำนวณยอดเงินใหม่
+        const newAmount = oldAmount + amount;
+
+        // อัปเดตยอดเงินและเวลาฝากล่าสุด
+        const updateResponse = await fetch(
+            `${SUPABASE_URL}/mybank?id=eq.${encodeURIComponent(selectedId)}`,
+            {
+                method: "PATCH",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=minimal"
+                },
+                body: JSON.stringify({
+                    SaveAmount: newAmount,
+                    DepositData: new Date().toISOString()
+                })
+            }
+        );
+
+        if (!updateResponse.ok) {
+            throw new Error(await updateResponse.text());
+        }
+
+        successMessage.textContent =
+        `บันทึกสำเร็จ! เพิ่มเงิน ${amount.toLocaleString("th-TH")} บาท`;
+
+        // ล้างช่องจำนวนเงิน
+        amountInput.value = "";
+
+        // โหลดรายการใหม่
+        await loadData();
+
+    } catch (error) {
+
+        amountError.textContent =
+        "บันทึกไม่สำเร็จ: " + error.message;
+
+        console.error(error);
+
+    } finally {
+
+        depositButton.disabled = false;
+        depositButton.textContent = "บันทึกเงินออม";
+
+    }
+
+});
+
 
 // โหลดข้อมูลเมื่อเปิดหน้าเว็บ
 loadData();
