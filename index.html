@@ -158,7 +158,7 @@ tr:hover {
                     <tr>
                         <th>Username</th>
                         <th>SaveAmount</th>
-                        <th>Deposit</th>
+                        <th>DepositData</th>
                         <th>Target</th>
                     </tr>
                 </thead>
@@ -189,7 +189,7 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_eGZKypM_0mAJDnTPWWrAjg_gYouBM3p";
 
-// โหลดข้อมูลจากตาราง bank
+// โหลดข้อมูลจากตาราง mybank
 async function loadData() {
 
     const tableBody = document.getElementById("bankData");
@@ -206,7 +206,7 @@ async function loadData() {
     try {
 
         const response = await fetch(
-            `${SUPABASE_URL}/bank?select=username,saveamount,deposit,target`,
+            `${SUPABASE_URL}/mybank?select=Username,SaveAmount,DepositData,Target`,
             {
                 method: "GET",
                 headers: {
@@ -240,20 +240,23 @@ async function loadData() {
             const row = document.createElement("tr");
 
             const values = [
-                item.username,
-                item.saveamount,
-                item.deposit,
-                item.target
+                item.Username,
+                item.SaveAmount,
+                item.DepositData,
+                item.Target
             ];
 
             values.forEach(value => {
+
                 const cell = document.createElement("td");
+
                 cell.textContent =
                     value === null || value === undefined
                     ? "-"
                     : value;
 
                 row.appendChild(cell);
+
             });
 
             tableBody.appendChild(row);
