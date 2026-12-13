@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyBank - ระบบออมเงิน</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    background: #2563eb;
+    color: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 13px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+th {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.error {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 18px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    th, td {
+        padding: 10px 4px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>MyBank</h1>
+        <p>ระบบจัดการเงินออมสำหรับกลุ่มเพื่อน</p>
+    </header>
+
+    <div class="card">
+
+        <div class="toolbar">
+            <h2>รายการออมเงิน</h2>
+            <button onclick="loadData()">รีเฟรชข้อมูล</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>SaveAmount</th>
+                        <th>Deposit</th>
+                        <th>Target</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bankData">
+                    <tr>
+                        <td colspan="4">กำลังโหลดข้อมูล...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="errorBox" class="error"></div>
+
+        <div id="status" class="status">
+            กำลังเชื่อมต่อฐานข้อมูล...
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// Supabase Configuration
+const SUPABASE_URL =
+"https://ysfvpqlyfdkpedzmhklt.supabase.co/rest/v1";
+
+const SUPABASE_KEY =
+"sb_publishable_eGZKypM_0mAJDnTPWWrAjg_gYouBM3p";
+
+// โหลดข้อมูลจากตาราง bank
+async function loadData() {
+
+    const tableBody = document.getElementById("bankData");
+    const errorBox = document.getElementById("errorBox");
+    const status = document.getElementById("status");
+
+    errorBox.style.display = "none";
+
+    tableBody.innerHTML =
+    '<tr><td colspan="4">กำลังโหลดข้อมูล...</td></tr>';
+
+    status.textContent = "กำลังเชื่อมต่อฐานข้อมูล...";
+
+    try {
+
+        const response = await fetch(
+            `${SUPABASE_URL}/bank?select=username,saveamount,deposit,target`,
+            {
+                method: "GET",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(
+                `HTTP ${response.status}: ${message}`
+            );
+        }
+
+        const data = await response.json();
+
+        tableBody.innerHTML = "";
+
+        if (data.length === 0) {
+            tableBody.innerHTML =
+            '<tr><td colspan="4">ยังไม่มีข้อมูล</td></tr>';
+
+            status.textContent = "ไม่พบข้อมูลในตาราง";
+            return;
+        }
+
+        data.forEach(item => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                item.username,
+                item.saveamount,
+                item.deposit,
+                item.target
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent =
+                    value === null || value === undefined
+                    ? "-"
+                    : value;
+
+                row.appendChild(cell);
+            });
+
+            tableBody.appendChild(row);
+
+        });
+
+        status.textContent =
+        `โหลดข้อมูลสำเร็จ จำนวน ${data.length} รายการ`;
+
+    } catch (error) {
+
+        tableBody.innerHTML =
+        '<tr><td colspan="4">ไม่สามารถโหลดข้อมูลได้</td></tr>';
+
+        errorBox.style.display = "block";
+
+        errorBox.textContent =
+        "เกิดข้อผิดพลาด: " + error.message;
+
+        status.textContent = "เชื่อมต่อฐานข้อมูลไม่สำเร็จ";
+
+        console.error(error);
+
+    }
+}
+
+// โหลดข้อมูลเมื่อเปิดหน้าเว็บ
+loadData();
+
+</script>
+
+</body>
+</html>
