@@ -2,438 +2,310 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyBank - ระบบออมเงิน</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBank - ระบบออมเงิน</title>
 
-<style>
-/* ===== THEME COLORS ===== */
-:root {
-    --header-color: #15344B;
-    --primary-color: #0F766E;
-    --primary-hover: #115E59;
-    --secondary-color: #475569;
-    --secondary-hover: #334155;
-    --background-color: #EAF1F5;
-    --card-color: #FFFFFF;
-    --text-color: #1E293B;
-    --muted-color: #64748B;
-    --table-header: #E2F3F1;
-    --table-text: #115E59;
-    --border-color: #DCE5EB;
-    --error-bg: #FEE2E2;
-    --error-text: #B91C1C;
-    --success-color: #15803D;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-* {
-    box-sizing: border-box;
-}
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #EAF1F5;
+            color: #1E293B;
+        }
 
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background: var(--background-color);
-    color: var(--text-color);
-}
+        header {
+            background: #15344B;
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
 
-.container {
-    max-width: 1000px;
-    margin: auto;
-}
+        header img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
 
-/* ===== HEADER ===== */
-header {
-    background: var(--header-color);
-    color: #FFFFFF;
-    padding: 20px 25px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: 104px;
-}
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
 
-.header-logo {
-    width: 64px;
-    height: 64px;
-    max-height: 64px;
-    object-fit: contain;
-    border-radius: 10px;
-    flex-shrink: 0;
-}
+        header p {
+            margin: 5px 0 0;
+            color: #DCE5EB;
+        }
 
-.header-text {
-    min-width: 0;
-}
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 16px;
+        }
 
-header h1 {
-    margin: 0 0 8px;
-    color: #FFFFFF;
-    font-size: 28px;
-}
+        .card {
+            background: #FFFFFF;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
 
-header p {
-    margin: 0;
-    color: #D6E8EF;
-    font-size: 15px;
-}
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
 
-/* ===== CARDS ===== */
-.card {
-    background: var(--card-color);
-    padding: 20px;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(21, 52, 75, 0.08);
-    margin-bottom: 20px;
-}
+        .tab-button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #E2E8F0;
+            color: #475569;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-.card h2 {
-    color: var(--text-color);
-}
+        .tab-button.active {
+            background: #0F766E;
+            color: white;
+        }
 
-/* ===== TOOLBAR ===== */
-.toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 15px;
-}
+        .tab-content {
+            display: none;
+        }
 
-/* ===== BUTTONS ===== */
-button {
-    background: var(--primary-color);
-    color: #FFFFFF;
-    border: none;
-    padding: 11px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-    transition: background 0.2s;
-}
+        .tab-content.active {
+            display: block;
+        }
 
-button:hover {
-    background: var(--primary-hover);
-}
+        h2 {
+            margin-top: 0;
+            color: #15344B;
+        }
 
-button:disabled {
-    background: #94A3B8;
-    cursor: not-allowed;
-}
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: bold;
+        }
 
-.secondary-button {
-    background: var(--secondary-color);
-}
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DCE5EB;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
 
-.secondary-button:hover {
-    background: var(--secondary-hover);
-}
+        button.action-button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px;
+            background: #0F766E;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-/* ===== FORMS ===== */
-.deposit-card {
-    margin-bottom: 20px;
-}
+        button.action-button:hover {
+            background: #115E59;
+        }
 
-.deposit-card h2 {
-    margin-top: 0;
-}
+        .error {
+            color: #DC2626;
+            font-size: 14px;
+            margin-top: 5px;
+        }
 
-.form-group {
-    margin-bottom: 16px;
-}
+        .success {
+            color: #15803D;
+            margin-top: 12px;
+            font-weight: bold;
+        }
 
-.form-group label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: bold;
-}
+        .status {
+            color: #475569;
+            margin-top: 10px;
+        }
 
-.form-group select,
-.form-group input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 16px;
-    background: #FFFFFF;
-    color: var(--text-color);
-}
+        .table-wrapper {
+            overflow-x: auto;
+        }
 
-.form-group select:focus,
-.form-group input:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
-}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
 
-.field-error {
-    color: var(--error-text);
-    font-size: 13px;
-    margin-top: 5px;
-    min-height: 16px;
-}
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #DCE5EB;
+            text-align: left;
+        }
 
-.form-success {
-    color: var(--success-color);
-    margin-top: 12px;
-    font-size: 14px;
-}
+        th {
+            background: #E2F3F1;
+            color: #15344B;
+        }
 
-.deposit-button {
-    width: 100%;
-    margin-top: 5px;
-}
+        tr:hover {
+            background: #F8FAFC;
+        }
 
-/* ===== TABLE ===== */
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
+        .empty {
+            text-align: center;
+            color: #64748B;
+            padding: 20px;
+        }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-}
+        @media (max-width: 600px) {
+            header {
+                padding: 14px;
+            }
 
-th, td {
-    padding: 13px 8px;
-    text-align: center;
-    border-bottom: 1px solid var(--border-color);
-    overflow-wrap: anywhere;
-    font-size: 14px;
-}
+            header img {
+                width: 50px;
+                height: 50px;
+            }
 
-th {
-    background: var(--table-header);
-    color: var(--table-text);
-}
+            header h1 {
+                font-size: 22px;
+            }
 
-tr:hover {
-    background: #F1F7F7;
-}
+            .card {
+                padding: 18px;
+            }
 
-/* ===== ERROR ===== */
-.error {
-    display: none;
-    margin-top: 15px;
-    padding: 15px;
-    background: var(--error-bg);
-    color: var(--error-text);
-    border: 1px solid #FECACA;
-    border-radius: 8px;
-    overflow-wrap: anywhere;
-}
-
-/* ===== STATUS ===== */
-.status {
-    color: var(--muted-color);
-    font-size: 14px;
-    margin-top: 12px;
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
-    header {
-        padding: 15px;
-        gap: 12px;
-        min-height: 90px;
-    }
-
-    .header-logo {
-        width: 56px;
-        height: 56px;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-
-    header p {
-        font-size: 13px;
-    }
-
-    .card {
-        padding: 12px;
-    }
-
-    th, td {
-        padding: 10px 4px;
-        font-size: 12px;
-    }
-}
-</style>
+            .tab-button {
+                font-size: 14px;
+                padding: 12px 5px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
+<header>
+    <img src="IMG_1715.jpeg" alt="MyBank Logo">
+    <div>
+        <h1>MyBank</h1>
+        <p>ระบบจัดการเงินออมของกลุ่ม</p>
+    </div>
+</header>
+
 <div class="container">
 
-    <!-- HEADER -->
-    <header>
-
-        <img
-            src="IMG_1715.jpeg"
-            alt="MyBank Logo"
-            class="header-logo"
-            onerror="this.style.display='none'"
-        >
-
-        <div class="header-text">
-            <h1>MyBank</h1>
-            <p>ระบบจัดการเงินออมสำหรับกลุ่มเพื่อน</p>
-        </div>
-
-    </header>
-
-    <!-- ===== เพิ่มสมาชิกใหม่ ===== -->
-    <div class="card deposit-card">
-
-        <h2>เพิ่มสมาชิกใหม่</h2>
-
-        <form id="addMemberForm" novalidate>
-
-            <div class="form-group">
-
-                <label for="newUsername">
-                    ชื่อสมาชิก (Username)
-                </label>
-
-                <input
-                    type="text"
-                    id="newUsername"
-                    placeholder="กรอกชื่อสมาชิก"
-                >
-
-                <div id="newUsernameError"
-                     class="field-error"></div>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="newTarget">
-                    เป้าหมายเงินออม (บาท)
-                </label>
-
-                <input
-                    type="number"
-                    id="newTarget"
-                    value="3000"
-                    min="1"
-                >
-
-                <div id="newTargetError"
-                     class="field-error"></div>
-
-            </div>
-
-            <button
-                type="submit"
-                class="deposit-button"
-                id="addMemberButton">
-
-                + เพิ่มสมาชิก
-
-            </button>
-
-            <div
-                id="addMemberSuccess"
-                class="form-success">
-            </div>
-
-        </form>
-
-    </div>
-
-    <!-- ===== ฟอร์มฝากเงิน ===== -->
-    <div class="card deposit-card">
-
-        <h2>ฝากเงินออม</h2>
-
-        <form id="depositForm" novalidate>
-
-            <div class="form-group">
-
-                <label for="username">
-                    เลือกสมาชิก (Username)
-                </label>
-
-                <select id="username">
-                    <option value="">-- เลือกชื่อสมาชิก --</option>
-                </select>
-
-                <div id="usernameError"
-                     class="field-error"></div>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="saveAmount">
-                    จำนวนเงินที่ต้องการฝาก (บาท)
-                </label>
-
-                <input
-                    type="number"
-                    id="saveAmount"
-                    placeholder="กรอกจำนวนเงิน"
-                    min="0.01"
-                    step="0.01"
-                >
-
-                <div id="amountError"
-                     class="field-error"></div>
-
-            </div>
-
-            <button
-                type="submit"
-                id="depositButton"
-                class="deposit-button">
-
-                บันทึกเงินออม
-
-            </button>
-
-            <div
-                id="depositSuccess"
-                class="form-success">
-            </div>
-
-        </form>
-
-    </div>
-
-    <!-- ===== ตารางรายการออมเงิน ===== -->
+    <!-- TABS -->
     <div class="card">
 
-        <div class="toolbar">
-
-            <h2>รายการออมเงิน</h2>
+        <div class="tabs">
+            <button
+                class="tab-button active"
+                onclick="openTab('depositTab', this)">
+                ฝากเงินออม
+            </button>
 
             <button
-                class="secondary-button"
-                onclick="loadData()">
-
-                รีเฟรชข้อมูล
-
+                class="tab-button"
+                onclick="openTab('memberTab', this)">
+                เพิ่มสมาชิก
             </button>
+        </div>
+
+        <!-- DEPOSIT TAB -->
+        <div id="depositTab" class="tab-content active">
+
+            <h2>ฝากเงินออม</h2>
+
+            <label for="username">เลือกสมาชิก</label>
+            <select id="username">
+                <option value="">กำลังโหลดข้อมูล...</option>
+            </select>
+            <div id="usernameError" class="error"></div>
+
+            <label for="saveAmount">จำนวนเงินที่ฝาก (บาท)</label>
+            <input
+                type="number"
+                id="saveAmount"
+                placeholder="กรอกจำนวนเงิน"
+                min="1"
+            >
+            <div id="amountError" class="error"></div>
+
+            <button
+                id="depositButton"
+                class="action-button"
+                onclick="depositMoney()">
+                บันทึกการฝากเงิน
+            </button>
+
+            <div id="depositSuccess" class="success"></div>
+            <div id="depositStatus" class="status"></div>
 
         </div>
 
+        <!-- ADD MEMBER TAB -->
+        <div id="memberTab" class="tab-content">
+
+            <h2>เพิ่มสมาชิกใหม่</h2>
+
+            <label for="newUsername">ชื่อสมาชิก</label>
+            <input
+                type="text"
+                id="newUsername"
+                placeholder="กรอกชื่อสมาชิก"
+            >
+            <div id="newUsernameError" class="error"></div>
+
+            <label for="newTarget">เป้าหมายเงินออม (บาท)</label>
+            <input
+                type="number"
+                id="newTarget"
+                value="3000"
+                min="1"
+            >
+            <div id="newTargetError" class="error"></div>
+
+            <button
+                id="addMemberButton"
+                class="action-button"
+                onclick="addMember()">
+                เพิ่มสมาชิก
+            </button>
+
+            <div id="addMemberSuccess" class="success"></div>
+            <div id="addMemberStatus" class="status"></div>
+
+        </div>
+
+    </div>
+
+    <!-- MEMBER TABLE -->
+    <div class="card">
+
+        <h2>ข้อมูลสมาชิกทั้งหมด</h2>
+
+        <div id="tableStatus" class="status"></div>
+
         <div class="table-wrapper">
-
             <table>
-
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -444,24 +316,14 @@ tr:hover {
                     </tr>
                 </thead>
 
-                <tbody id="bankData">
-
+                <tbody id="memberTable">
                     <tr>
-                        <td colspan="5">
+                        <td colspan="5" class="empty">
                             กำลังโหลดข้อมูล...
                         </td>
                     </tr>
-
                 </tbody>
-
             </table>
-
-        </div>
-
-        <div id="errorBox" class="error"></div>
-
-        <div id="status" class="status">
-            กำลังเชื่อมต่อฐานข้อมูล...
         </div>
 
     </div>
@@ -469,421 +331,372 @@ tr:hover {
 </div>
 
 <script>
+    // =================================
+    // SUPABASE CONFIGURATION
+    // =================================
 
-// ===== SUPABASE CONFIGURATION =====
+    const SUPABASE_URL =
+        "https://ysfvpqlyfdkpedzmhklt.supabase.co/rest/v1";
 
-const SUPABASE_URL =
-"https://ysfvpqlyfdkpedzmhklt.supabase.co/rest/v1";
+    const SUPABASE_KEY =
+        "sb_publishable_eGZKypM_0mAJDnTPWWrAjg_gYouBM3p";
 
-const SUPABASE_KEY =
-"sb_publishable_eGZKypM_0mAJDnTPWWrAjg_gYouBM3p";
+    const TABLE_NAME = "mybank";
+
+    const HEADERS = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json"
+    };
 
 
-// ===== LOAD DATA =====
+    // =================================
+    // TAB FUNCTION
+    // =================================
 
-async function loadData() {
+    function openTab(tabId, button) {
 
-    const tableBody = document.getElementById("bankData");
-    const errorBox = document.getElementById("errorBox");
-    const status = document.getElementById("status");
-    const usernameSelect = document.getElementById("username");
+        document.querySelectorAll(".tab-content")
+            .forEach(tab => {
+                tab.classList.remove("active");
+            });
 
-    errorBox.style.display = "none";
+        document.querySelectorAll(".tab-button")
+            .forEach(btn => {
+                btn.classList.remove("active");
+            });
 
-    tableBody.innerHTML =
-    '<tr><td colspan="5">กำลังโหลดข้อมูล...</td></tr>';
+        document.getElementById(tabId)
+            .classList.add("active");
 
-    status.textContent = "กำลังเชื่อมต่อฐานข้อมูล...";
+        button.classList.add("active");
+    }
 
-    try {
 
-        const response = await fetch(
-            `${SUPABASE_URL}/mybank?select=id,Username,SaveAmount,DepositData,Target&order=id.asc`,
-            {
-                method: "GET",
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Accept": "application/json"
+    // =================================
+    // LOAD DATA
+    // =================================
+
+    async function loadData() {
+
+        const table = document.getElementById("memberTable");
+        const select = document.getElementById("username");
+        const status = document.getElementById("tableStatus");
+
+        status.textContent = "กำลังโหลดข้อมูล...";
+
+        try {
+
+            const response = await fetch(
+                `${SUPABASE_URL}/${TABLE_NAME}?select=id,Username,SaveAmount,DepositData,Target&order=id.asc`,
+                {
+                    method: "GET",
+                    headers: HEADERS
                 }
-            }
-        );
-
-        if (!response.ok) {
-            const message = await response.text();
-
-            throw new Error(
-                `HTTP ${response.status}: ${message}`
             );
-        }
 
-        const data = await response.json();
+            if (!response.ok) {
+                throw new Error(await response.text());
+            }
 
-        tableBody.innerHTML = "";
+            const data = await response.json();
 
-        // อัปเดตรายชื่อสมาชิก
-        const oldSelection = usernameSelect.value;
+            // UPDATE SELECT
+            select.innerHTML = '<option value="">-- เลือกสมาชิก --</option>';
 
-        usernameSelect.innerHTML =
-        '<option value="">-- เลือกชื่อสมาชิก --</option>';
+            data.forEach(member => {
 
-        data.forEach(item => {
+                const option = document.createElement("option");
 
-            const option = document.createElement("option");
+                option.value = member.id;
+                option.textContent = member.Username;
 
-            option.value = item.id;
-            option.textContent = item.Username;
-
-            usernameSelect.appendChild(option);
-
-        });
-
-        if (data.some(item => String(item.id) === oldSelection)) {
-            usernameSelect.value = oldSelection;
-        }
-
-        if (data.length === 0) {
-
-            tableBody.innerHTML =
-            '<tr><td colspan="5">ยังไม่มีข้อมูล</td></tr>';
-
-            status.textContent = "ไม่พบข้อมูลในตาราง";
-
-            return;
-        }
-
-        // แสดงข้อมูลในตาราง
-        data.forEach(item => {
-
-            const row = document.createElement("tr");
-
-            const values = [
-                item.id,
-                item.Username,
-                item.SaveAmount,
-                item.DepositData,
-                item.Target
-            ];
-
-            values.forEach(value => {
-
-                const cell = document.createElement("td");
-
-                cell.textContent =
-                    value === null || value === undefined
-                    ? "-"
-                    : value;
-
-                row.appendChild(cell);
+                select.appendChild(option);
 
             });
 
-            tableBody.appendChild(row);
 
-        });
+            // UPDATE TABLE
+            table.innerHTML = "";
 
-        status.textContent =
-        `โหลดข้อมูลสำเร็จ จำนวน ${data.length} รายการ`;
+            if (data.length === 0) {
 
-    } catch (error) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty">
+                            ยังไม่มีข้อมูลสมาชิก
+                        </td>
+                    </tr>
+                `;
 
-        tableBody.innerHTML =
-        '<tr><td colspan="5">ไม่สามารถโหลดข้อมูลได้</td></tr>';
+            } else {
 
-        errorBox.style.display = "block";
+                data.forEach(member => {
 
-        errorBox.textContent =
-        "เกิดข้อผิดพลาด: " + error.message;
+                    const row = document.createElement("tr");
 
-        status.textContent =
-        "เชื่อมต่อฐานข้อมูลไม่สำเร็จ";
+                    const values = [
+                        member.id,
+                        member.Username,
+                        Number(member.SaveAmount || 0).toLocaleString("th-TH"),
+                        member.DepositData
+                            ? new Date(member.DepositData).toLocaleString("th-TH")
+                            : "-",
+                        Number(member.Target || 0).toLocaleString("th-TH")
+                    ];
 
-        console.error(error);
+                    values.forEach(value => {
 
-    }
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
 
-}
+                    });
 
+                    table.appendChild(row);
 
-// ===== ADD NEW MEMBER =====
+                });
 
-document.getElementById("addMemberForm")
-.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const username = document.getElementById("newUsername");
-    const target = document.getElementById("newTarget");
-
-    const usernameError =
-    document.getElementById("newUsernameError");
-
-    const targetError =
-    document.getElementById("newTargetError");
-
-    const success =
-    document.getElementById("addMemberSuccess");
-
-    const button =
-    document.getElementById("addMemberButton");
-
-    // ล้างข้อความเก่า
-    usernameError.textContent = "";
-    targetError.textContent = "";
-    success.textContent = "";
-
-    const name = username.value.trim();
-    const goal = Number(target.value);
-
-    let valid = true;
-
-    // ตรวจสอบชื่อสมาชิก
-    if (name === "") {
-
-        usernameError.textContent =
-        "กรุณากรอกชื่อสมาชิก";
-
-        valid = false;
-
-    }
-
-    // ตรวจสอบเป้าหมาย
-    if (
-        target.value.trim() === "" ||
-        !Number.isFinite(goal) ||
-        goal <= 0
-    ) {
-
-        targetError.textContent =
-        "กรุณากรอกเป้าหมายมากกว่า 0";
-
-        valid = false;
-
-    }
-
-    if (!valid) {
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "กำลังเพิ่มสมาชิก...";
-
-    try {
-
-        const response = await fetch(
-            `${SUPABASE_URL}/mybank`,
-            {
-                method: "POST",
-
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Content-Type": "application/json",
-                    "Prefer": "return=minimal"
-                },
-
-                body: JSON.stringify({
-
-                    Username: name,
-
-                    SaveAmount: 0,
-
-                    DepositData: new Date().toISOString(),
-
-                    Target: goal
-
-                })
             }
-        );
 
-        if (!response.ok) {
-            throw new Error(await response.text());
+            status.textContent = "โหลดข้อมูลสำเร็จ";
+
+        } catch (error) {
+
+            console.error(error);
+
+            status.textContent =
+                "ไม่สามารถโหลดข้อมูลได้: " + error.message;
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty">
+                        เกิดข้อผิดพลาดในการโหลดข้อมูล
+                    </td>
+                </tr>
+            `;
+
         }
 
-        success.textContent =
-        "เพิ่มสมาชิก " + name + " สำเร็จ!";
-
-        // ล้างฟอร์ม
-        username.value = "";
-        target.value = "3000";
-
-        // โหลดข้อมูลใหม่
-        await loadData();
-
-    } catch (error) {
-
-        usernameError.textContent =
-        "เพิ่มสมาชิกไม่สำเร็จ: " + error.message;
-
-        console.error(error);
-
-    } finally {
-
-        button.disabled = false;
-        button.textContent = "+ เพิ่มสมาชิก";
-
     }
 
-});
 
+    // =================================
+    // ADD MEMBER
+    // =================================
 
-// ===== DEPOSIT MONEY =====
+    async function addMember() {
 
-document.getElementById("depositForm")
-.addEventListener("submit", async function(event) {
+        const nameInput = document.getElementById("newUsername");
+        const targetInput = document.getElementById("newTarget");
 
-    event.preventDefault();
+        const nameError = document.getElementById("newUsernameError");
+        const targetError = document.getElementById("newTargetError");
 
-    const usernameSelect =
-    document.getElementById("username");
+        const success = document.getElementById("addMemberSuccess");
+        const status = document.getElementById("addMemberStatus");
 
-    const amountInput =
-    document.getElementById("saveAmount");
+        const button = document.getElementById("addMemberButton");
 
-    const usernameError =
-    document.getElementById("usernameError");
+        const name = nameInput.value.trim();
+        const goal = Number(targetInput.value);
 
-    const amountError =
-    document.getElementById("amountError");
+        nameError.textContent = "";
+        targetError.textContent = "";
+        success.textContent = "";
+        status.textContent = "";
 
-    const successMessage =
-    document.getElementById("depositSuccess");
+        let valid = true;
 
-    const depositButton =
-    document.getElementById("depositButton");
+        if (!name) {
+            nameError.textContent = "กรุณากรอกชื่อสมาชิก";
+            valid = false;
+        }
 
-    // ล้างข้อความเก่า
-    usernameError.textContent = "";
-    amountError.textContent = "";
-    successMessage.textContent = "";
+        if (!Number.isFinite(goal) || goal <= 0) {
+            targetError.textContent = "กรุณากรอกเป้าหมายมากกว่า 0";
+            valid = false;
+        }
 
-    const selectedId = usernameSelect.value;
-    const amount = Number(amountInput.value);
+        if (!valid) return;
 
-    let valid = true;
+        button.disabled = true;
+        button.textContent = "กำลังเพิ่มสมาชิก...";
 
-    // ตรวจสอบชื่อสมาชิก
-    if (selectedId === "") {
+        try {
 
-        usernameError.textContent =
-        "กรุณาเลือกชื่อสมาชิก";
+            const response = await fetch(
+                `${SUPABASE_URL}/${TABLE_NAME}`,
+                {
+                    method: "POST",
 
-        valid = false;
+                    headers: {
+                        ...HEADERS,
+                        "Prefer": "return=representation"
+                    },
 
-    }
-
-    // ตรวจสอบจำนวนเงิน
-    if (amountInput.value.trim() === "") {
-
-        amountError.textContent =
-        "กรุณากรอกจำนวนเงิน";
-
-        valid = false;
-
-    } else if (!Number.isFinite(amount) || amount <= 0) {
-
-        amountError.textContent =
-        "จำนวนเงินต้องมากกว่า 0";
-
-        valid = false;
-
-    }
-
-    if (!valid) {
-        return;
-    }
-
-    depositButton.disabled = true;
-    depositButton.textContent = "กำลังบันทึก...";
-
-    try {
-
-        // อ่านยอดเงินเดิม
-        const getResponse = await fetch(
-            `${SUPABASE_URL}/mybank?select=SaveAmount&id=eq.${encodeURIComponent(selectedId)}`,
-            {
-                method: "GET",
-
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Accept": "application/json"
+                    body: JSON.stringify({
+                        Username: name,
+                        SaveAmount: 0,
+                        DepositData: new Date().toISOString(),
+                        Target: goal
+                    })
                 }
+            );
+
+            if (!response.ok) {
+                throw new Error(await response.text());
             }
-        );
 
-        if (!getResponse.ok) {
-            throw new Error(await getResponse.text());
+            nameInput.value = "";
+            targetInput.value = "3000";
+
+            success.textContent = "เพิ่มสมาชิกสำเร็จ!";
+
+            await loadData();
+
+        } catch (error) {
+
+            console.error(error);
+
+            status.textContent =
+                "เพิ่มสมาชิกไม่สำเร็จ: " + error.message;
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "เพิ่มสมาชิก";
+
         }
-
-        const currentData = await getResponse.json();
-
-        if (currentData.length !== 1) {
-            throw new Error("ไม่พบข้อมูลสมาชิกที่เลือก");
-        }
-
-        const oldAmount =
-        Number(currentData[0].SaveAmount);
-
-        if (!Number.isFinite(oldAmount)) {
-            throw new Error("ยอดเงินเดิมไม่ถูกต้อง");
-        }
-
-        // คำนวณยอดเงินใหม่
-        const newAmount = oldAmount + amount;
-
-        // อัปเดตยอดเงินและวันที่
-        const updateResponse = await fetch(
-            `${SUPABASE_URL}/mybank?id=eq.${encodeURIComponent(selectedId)}`,
-            {
-                method: "PATCH",
-
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Content-Type": "application/json",
-                    "Prefer": "return=minimal"
-                },
-
-                body: JSON.stringify({
-
-                    SaveAmount: newAmount,
-
-                    DepositData: new Date().toISOString()
-
-                })
-            }
-        );
-
-        if (!updateResponse.ok) {
-            throw new Error(await updateResponse.text());
-        }
-
-        successMessage.textContent =
-        `บันทึกสำเร็จ! เพิ่มเงิน ${amount.toLocaleString("th-TH")} บาท`;
-
-        // ล้างจำนวนเงิน
-        amountInput.value = "";
-
-        // โหลดตารางใหม่
-        await loadData();
-
-    } catch (error) {
-
-        amountError.textContent =
-        "บันทึกไม่สำเร็จ: " + error.message;
-
-        console.error(error);
-
-    } finally {
-
-        depositButton.disabled = false;
-        depositButton.textContent = "บันทึกเงินออม";
 
     }
 
-});
+
+    // =================================
+    // DEPOSIT MONEY
+    // =================================
+
+    async function depositMoney() {
+
+        const username = document.getElementById("username").value;
+
+        const amount = Number(
+            document.getElementById("saveAmount").value
+        );
+
+        const usernameError =
+            document.getElementById("usernameError");
+
+        const amountError =
+            document.getElementById("amountError");
+
+        const success =
+            document.getElementById("depositSuccess");
+
+        const status =
+            document.getElementById("depositStatus");
+
+        const button =
+            document.getElementById("depositButton");
+
+        usernameError.textContent = "";
+        amountError.textContent = "";
+        success.textContent = "";
+        status.textContent = "";
+
+        let valid = true;
+
+        if (!username) {
+            usernameError.textContent = "กรุณาเลือกสมาชิก";
+            valid = false;
+        }
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            amountError.textContent = "กรุณากรอกจำนวนเงินมากกว่า 0";
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        button.disabled = true;
+        button.textContent = "กำลังบันทึก...";
+
+        try {
+
+            // GET CURRENT AMOUNT
+            const getResponse = await fetch(
+                `${SUPABASE_URL}/${TABLE_NAME}?select=SaveAmount&id=eq.${encodeURIComponent(username)}`,
+                {
+                    method: "GET",
+                    headers: HEADERS
+                }
+            );
+
+            if (!getResponse.ok) {
+                throw new Error(await getResponse.text());
+            }
+
+            const memberData = await getResponse.json();
+
+            if (!memberData.length) {
+                throw new Error("ไม่พบข้อมูลสมาชิก");
+            }
+
+            const oldAmount = Number(memberData[0].SaveAmount || 0);
+            const newAmount = oldAmount + amount;
+
+            // UPDATE AMOUNT
+            const updateResponse = await fetch(
+                `${SUPABASE_URL}/${TABLE_NAME}?id=eq.${encodeURIComponent(username)}`,
+                {
+                    method: "PATCH",
+
+                    headers: {
+                        ...HEADERS,
+                        "Prefer": "return=representation"
+                    },
+
+                    body: JSON.stringify({
+                        SaveAmount: newAmount,
+                        DepositData: new Date().toISOString()
+                    })
+                }
+            );
+
+            if (!updateResponse.ok) {
+                throw new Error(await updateResponse.text());
+            }
+
+            document.getElementById("saveAmount").value = "";
+
+            success.textContent =
+                "ฝากเงินสำเร็จ! ยอดเงินออมใหม่ " +
+                newAmount.toLocaleString("th-TH") + " บาท";
+
+            await loadData();
+
+        } catch (error) {
+
+            console.error(error);
+
+            status.textContent =
+                "ฝากเงินไม่สำเร็จ: " + error.message;
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "บันทึกการฝากเงิน";
+
+        }
+
+    }
 
 
-// ===== INITIAL LOAD =====
+    // =================================
+    // INITIAL LOAD
+    // =================================
 
-loadData();
+    loadData();
 
 </script>
 
